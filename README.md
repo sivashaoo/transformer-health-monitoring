@@ -6,6 +6,24 @@ A low-voltage classroom model for exploring AC measurements, temperature, simula
 
 > This is a bench demonstrator. Never connect it to mains, a transformer or a real protection circuit. Its one-second scan is unsuitable for protective switching.
 
+## Components Required
+
+| Quantity | Component | Purpose |
+| --- | --- | --- |
+| 1 | Classic ESP32 DevKit and USB power/cable | Runs synthetic demo with no sensors |
+| 1, optional | 16×2 I²C LCD (PCF8574 0x27) or 3.3 V SSD1306 OLED (0x3C) | Display; follow selected DISPLAY_TYPE |
+| 1 if using 5 V LCD | Bidirectional I²C level shifter with appropriate pull-ups | Translates between 3.3 V and 5 V logic levels |
+| 2 channels | Conditioned 50 Hz low-voltage sine sources with 1.65 V offset | Bench voltage and current simulators |
+| 1 | Adjustable 0.5–2.5 V DC source | Bench oil-level simulator |
+| 1 | DS18B20 and 4.7 kΩ resistor | Bench temperature and data pull-up |
+| 1 | Normally-open momentary pushbutton | Manual reset |
+| 3 | LEDs and 3 × 330 Ω resistors | Warning, fault and relay test load |
+| 1 | 3.3 V active-HIGH buzzer module with onboard driver | Demonstration alert |
+| 1 | 3.3 V logic-compatible active-HIGH relay module with driver and flyback suppression | Switch a test LED only |
+| 2 | 10 kΩ resistors | Buzzer and relay input pull-downs |
+| 1 | Separate low-voltage supply rated for relay module | Relay power |
+| As needed | Breadboard, jumper wires, oscilloscope and reference thermometer | Bench wiring and calibration |
+
 ## Run a fault demonstration
 
 1. Install **esp32 by Espressif Systems** in Arduino IDE. Open the single sketch in the TransformerMonitor folder and select a classic ESP32 DevKit.
